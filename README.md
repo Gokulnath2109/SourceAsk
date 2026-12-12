@@ -6,12 +6,25 @@
 
 - **[Streamlit](https://streamlit.io/)** — Interactive web UI for uploading files, asking questions, and inspecting retrieved chunks.
 - **[pypdf](https://pypdf.readthedocs.io/)** — Extracts plain text from uploaded `.pdf` files.
-- **[sentence-transformers](https://www.sbert.net/)** (`all-MiniLM-L6-v2`) — Generates local dense vector embeddings for document chunks and user queries.
+- **[NVIDIA NIM](https://build.nvidia.com/)** (via the `openai` Python SDK) — Generates dense vector embeddings (`nvidia/nemotron-3.5-embed-1b`) and grounded chat completions (`nvidia/nemotron-3.5-bolt-e4b` by default, with configurable fallback).
 - **[faiss-cpu](https://github.com/facebookresearch/faiss)** — Indexes chunk embeddings locally for fast cosine-similarity retrieval.
-- **[google-genai](https://github.com/googleapis/python-genai)** — Official Google Gen AI SDK used to generate grounded answers (with transient-error retries and automatic fallback).
 
 ## Setup
 
 1. **Install dependencies** using `py`:
    ```powershell
    py -m pip install -r requirements.txt
+   ```
+
+2. **Set your NVIDIA API key** (or enter it in the app sidebar):
+   ```powershell
+   $env:NVIDIA_API_KEY="nvapi-..."
+   ```
+   Optional environment variables:
+   - `NVIDIA_CHAT_MODEL` (default: `nvidia/nemotron-3.5-bolt-e4b`)
+   - `NVIDIA_CHAT_FALLBACK_MODEL` (default: `meta/llama-3.1-8b-instruct`)
+
+3. **Run the app**:
+   ```powershell
+   py -m streamlit run app.py
+   ```
